@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maram Kaouech — Data & AI Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E14;
+    --surface:#111823;
+    --surface-2:#182231;
+    --border:#242F3D;
+    --text:#EAF1F7;
+    --text-muted:#8C9AAC;
+    --text-dim:#5C6A7C;
+    --teal:#4FD1C5;
+    --violet:#A78BFA;
+    --amber:#F0B429;
+    --grad: linear-gradient(90deg, var(--teal), var(--violet));
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --maxw: 1100px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--teal);color:#0A0E14;}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(10,14,20,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:0.02em;color:var(--text);display:flex;align-items:center;gap:8px;}
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--grad);flex-shrink:0;}
+  .navlinks{display:flex;gap:6px;align-items:center;}
+  .navlinks a{font-family:var(--mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:8px 12px;border-radius:6px;transition:color .2s ease, background .2s ease;}
+  .navlinks a:hover, .navlinks a.active{color:var(--teal);background:var(--surface-2);}
+  .navlinks a .stagenum{color:var(--text-dim);margin-right:6px;}
+  .nav-cta{font-family:var(--mono);font-size:12px;border:1px solid var(--border);padding:7px 14px;border-radius:6px;color:var(--text);transition:border-color .2s ease, color .2s ease;white-space:nowrap;}
+  .nav-cta:hover{border-color:var(--teal);color:var(--teal);}
+
+  .rail{position:fixed;left:24px;top:0;bottom:0;width:1px;z-index:5;display:flex;flex-direction:column;pointer-events:none;}
+  .rail-line{position:absolute;left:0;top:100px;bottom:100px;width:1px;background:linear-gradient(to bottom, transparent, var(--border) 8%, var(--border) 92%, transparent);}
+  @media (max-width: 900px){ .rail{display:none;} .navlinks{display:none;} }
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:60px;position:relative;}
+  .hero-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.12em;color:var(--teal);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+  .hero-eyebrow::before{content:'';width:22px;height:1px;background:var(--teal);}
+  h1.hero-title{font-family:var(--display);font-weight:700;font-size:clamp(38px, 6.4vw, 74px);line-height:1.03;letter-spacing:-0.02em;max-width:920px;}
+  h1.hero-title .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero-sub{margin-top:22px;font-size:18px;color:var(--text-muted);max-width:620px;}
+  .hero-meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;}
+  .pill{font-family:var(--mono);font-size:12.5px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);padding:8px 14px;border-radius:100px;display:flex;align-items:center;gap:8px;}
+  .pill a{color:var(--text);transition:color .2s ease;}
+  .pill a:hover{color:var(--teal);}
+  .pill .k{color:var(--text-dim);}
+
+  /* Stat strip */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:44px;}
+  @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr);}}
+  .stat{background:var(--surface);padding:18px 16px;}
+  .stat .num{font-family:var(--display);font-weight:700;font-size:24px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .lbl{font-family:var(--mono);font-size:10.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.05em;margin-top:4px;}
+
+
+  section{padding:120px 0 40px;position:relative;}
+  .stage-label{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;color:var(--text-dim);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .stage-label b{color:var(--teal);font-weight:700;}
+  .stage-label .line{flex:1;height:1px;background:var(--border);}
+  h2.h-title{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-0.01em;margin-bottom:16px;}
+  .lede{color:var(--text-muted);max-width:640px;margin-bottom:48px;font-size:15.5px;}
+
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;}
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-text p{color:var(--text-muted);margin-bottom:16px;font-size:15.5px;}
+  .about-text strong{color:var(--text);font-weight:600;}
+  .edu-list{display:flex;flex-direction:column;gap:0;}
+  .edu-item{padding:16px 0;border-bottom:1px solid var(--border);}
+  .edu-item:first-child{padding-top:0;}
+  .edu-item .yr{font-family:var(--mono);font-size:11.5px;color:var(--teal);}
+  .edu-item .deg{font-weight:600;margin-top:4px;font-size:14.5px;}
+  .edu-item .sch{color:var(--text-muted);font-size:13.5px;margin-top:2px;}
+  .cert-list{margin-top:22px;display:flex;flex-direction:column;gap:8px;}
+  .cert-list li{list-style:none;font-size:13.5px;color:var(--text-muted);display:flex;justify-content:space-between;border-bottom:1px dashed var(--border);padding-bottom:8px;}
+  .cert-list li b{color:var(--text);font-weight:500;}
+  .cert-list li span{font-family:var(--mono);color:var(--text-dim);}
+  .lang-row{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap;}
+  .lang-row div{font-family:var(--mono);font-size:12px;}
+  .lang-row div b{display:block;color:var(--text);font-size:14px;font-family:var(--body);font-weight:600;}
+  .lang-row div span{color:var(--text-dim);}
+
+  .timeline{display:flex;flex-direction:column;}
+  .job{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--border);}
+  .job:last-child{border-bottom:1px solid var(--border);}
+  @media (max-width:700px){.job{grid-template-columns:1fr;gap:8px;}}
+  .job .when{font-family:var(--mono);font-size:12px;color:var(--text-dim);padding-top:3px;}
+  .job h3{font-family:var(--display);font-size:19px;font-weight:600;}
+  .job h3 .co{color:var(--teal);font-weight:500;}
+  .job ul{margin:12px 0 14px 18px;}
+  .job li{color:var(--text-muted);font-size:14.5px;margin-bottom:7px;}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--text-muted);border:1px solid var(--border);padding:3px 9px;border-radius:5px;}
+
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  @media (max-width:800px){.skill-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.skill-grid{grid-template-columns:1fr;}}
+  .skill-cell{background:var(--surface);padding:22px;}
+  .skill-cell .cat{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--violet);text-transform:uppercase;margin-bottom:12px;}
+  .skill-cell .items{color:var(--text-muted);font-size:13.8px;line-height:1.75;}
+
+  /* Project cards with illustration banners */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:900px){.proj-grid{grid-template-columns:1fr;}}
+  .proj{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease, border-color .25s ease;}
+  .proj:hover{transform:translateY(-4px);border-color:rgba(79,209,197,0.4);}
+  .proj-banner{height:150px;width:100%;display:block;background:var(--surface-2);}
+  .proj-body{padding:22px;display:flex;flex-direction:column;flex:1;}
+  .proj h3{font-family:var(--display);font-size:16.5px;font-weight:600;margin-bottom:8px;line-height:1.3;}
+  .proj p{color:var(--text-muted);font-size:13.5px;flex:1;}
+  .proj .tags{margin-top:14px;}
+  .proj-link{font-family:var(--mono);font-size:11.5px;color:var(--teal);border:1px solid rgba(79,209,197,0.35);padding:8px 12px;border-radius:7px;white-space:nowrap;margin-top:16px;display:inline-flex;align-self:flex-start;transition:background .2s ease;}
+  .proj-link:hover{background:rgba(79,209,197,0.1);}
+
+  .serve{border:1px solid var(--border);border-radius:14px;padding:56px 40px;background:var(--surface);position:relative;overflow:hidden;text-align:center;}
+  .serve::before{content:'';position:absolute;inset:0;background:radial-gradient(600px circle at 50% 0%, rgba(79,209,197,0.10), transparent 60%);pointer-events:none;}
+  .serve h2{font-family:var(--display);font-size:clamp(26px,4vw,38px);font-weight:600;margin-bottom:14px;}
+  .serve p{color:var(--text-muted);max-width:480px;margin:0 auto 30px;}
+  .serve-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn{font-family:var(--mono);font-size:13px;padding:13px 24px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;}
+  .btn-primary{background:var(--grad);color:#08110F;font-weight:700;}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+  .status-line{margin-top:34px;font-family:var(--mono);font-size:11.5px;color:var(--text-dim);}
+  .status-line b{color:var(--amber);}
+
+  footer{padding:36px 0 60px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--text-dim);}
+</style>
+</head>
+<body>
+
+<div class="rail"><div class="rail-line"></div></div>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>MARAM.KAOUECH</div>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="mailto:maram.kaouech.pro@gmail.com">Get in touch</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="hero">
+    <div class="hero-eyebrow">Seeking a final-year internship (PFE) — open to relocation</div>
+    <h1 class="hero-title">Building the <span class="grad">pipelines</span> that turn raw data into decisions.</h1>
+    <p class="hero-sub">Final-year Data Science &amp; AI Engineering student, currently seeking a final-year internship (PFE). I design data pipelines, train and ship machine learning models, and build the interfaces around them — turning raw data into working, production-ready systems.</p>
+
+    <div class="hero-meta">
+      <div class="pill"><span class="k">based</span> Tunisia · open to relocation</div>
+      <div class="pill"><span class="k">mail</span> <a href="mailto:maram.kaouech.pro@gmail.com">maram.kaouech.pro@gmail.com</a></div>
+      <div class="pill"><span class="k">web</span> <a href="https://www.linkedin.com/in/maram-kaouech-aa05aa317" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div class="pill"><span class="k">code</span> <a href="https://github.com/KaouechMaram" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">5</div><div class="lbl">Internships</div></div>
+      <div class="stat"><div class="num">41K+</div><div class="lbl">Records processed</div></div>
+      <div class="stat"><div class="num">99.6%</div><div class="lbl">Best model accuracy</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">Languages spoken</div></div>
+    </div>
+
+  </section>
+
+  <section id="about">
+    <div class="stage-label"><b>STAGE 01</b> EXTRACT <span class="line"></span></div>
+    <h2 class="h-title">Where the raw material comes from</h2>
+    <p class="lede">Academic foundation and the certifications backing it up.</p>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p><strong>I'm Maram</strong>, a final-year Computer Engineering student specializing in Data Science &amp; AI Engineering at ESPRIT, coming from an Applied Bachelor's in Business Intelligence. That combination is what sets my work apart: I don't just train models, I understand the business questions they need to answer.</p>
+        <p>Across five internships I've moved from BI dashboards to full ML pipelines — building an ETL process from scratch, forecasting 2030 industry trends, and most recently designing a multilingual RAG chatbot for a national bank, trained on over 41,000 real claims in French, English, Standard Arabic and Tunisian dialect.</p>
+        <p>I'm rigorous about methodology (CRISP-DM, Agile/Scrum) and I ship what I build: Streamlit demos, FastAPI endpoints, Docker containers, CI/CD pipelines — not just notebooks.</p>
+      </div>
+
+      <div class="edu-col">
+        <div class="edu-list">
+          <div class="edu-item">
+            <div class="yr">2024 – 2027</div>
+            <div class="deg">Engineering Degree, Computer Science — Data Science &amp; AI</div>
+            <div class="sch">ESPRIT</div>
+          </div>
+          <div class="edu-item">
+            <div class="yr">2021 – 2024</div>
+            <div class="deg">Applied Bachelor's, Computer Science — Business Intelligence</div>
+            <div class="sch">ISG Bizerte</div>
+          </div>
+          <div class="edu-item">
+            <div class="yr">2020 – 2021</div>
+            <div class="deg">Scientific Baccalaureate — Computer Science</div>
+            <div class="sch">Lycée Ras Jebel, Bizerte</div>
+          </div>
+        </div>
+
+        <ul class="cert-list">
+          <li><b>Microsoft Certified: Data Analyst Associate</b><span>2024</span></li>
+          <li><b>Data Science &amp; Machine Learning — IBM</b><span>2025</span></li>
+          <li><b>Oracle Cloud AI Foundations Associate</b><span>2026</span></li>
+          <li><b>Google Analytics Certification</b><span>2026</span></li>
+        </ul>
+
+        <div class="lang-row">
+          <div><b>Arabic</b><span>Native</span></div>
+          <div><b>French</b><span>B2</span></div>
+          <div><b>English</b><span>B2</span></div>
+          <div><b>Italian</b><span>Intermediate</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" style="padding-top:20px;">
+    <div class="stage-label">EXPERIENCE LOG <span class="line"></span></div>
+    <div class="timeline">
+
+      <div class="job">
+        <div class="when">Jul – Aug 2026</div>
+        <div>
+          <h3>Data Engineer Intern <span class="co">— Société Tunisienne de Banque</span></h3>
+          <ul>
+            <li>Designed a multilingual chatbot (LLM + RAG) to automate card and payment claim processing, combining a TF-IDF + Logistic Regression classifier with a retrieval-augmented generation pipeline.</li>
+            <li>Trained the classifier on 41,464 claims across 54 sub-categories in French, English, Standard Arabic and Tunisian dialect.</li>
+            <li>Built the full pipeline — classification → retrieval from a 54-procedure knowledge base → LLM-generated response (Groq) — following CRISP-DM.</li>
+            <li>Shipped a Streamlit demo with voice interaction for real-time use.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">RAG</span><span class="tag">Groq API</span><span class="tag">Gemini API</span><span class="tag">Streamlit</span><span class="tag">SQL</span></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Jul – Aug 2025</div>
+        <div>
+          <h3>Data Analyst Intern <span class="co">— BID Consulting</span></h3>
+          <ul>
+            <li>Built an ETL pipeline consolidating 12,096 automotive production observations (2010–2023) and assessed the impact of U.S. fiscal policy on costs and pricing.</li>
+            <li>Produced 2030 forecasts with 6 ML models (XGBoost, Prophet, ARIMA, linear regression) across multiple scenarios.</li>
+            <li>Identified raw material prices as the top cost driver (28% importance) and a 300% EV market growth opportunity by 2030.</li>
+            <li>Delivered a 14-page interactive Streamlit app for executive KPI tracking.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">Prophet</span><span class="tag">ARIMA</span><span class="tag">Power BI</span><span class="tag">Plotly</span></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Feb – Jun 2024</div>
+        <div>
+          <h3>BI Intern — Final-Year Project <span class="co">— ShoppMoney</span></h3>
+          <ul>
+            <li>Developed an admin application for a promotions-sharing platform.</li>
+            <li>Designed and integrated a BI solution for commercial data analysis, improving performance tracking.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Laravel</span><span class="tag">Vue.js</span></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Jul 2023</div>
+        <div>
+          <h3>Business Intelligence Intern <span class="co">— Denim Authority</span></h3>
+          <ul>
+            <li>Implemented a BI solution for sales management, structuring and analyzing data with SQL.</li>
+            <li>Built interactive dashboards to track key performance indicators.</li>
+          </ul>
+          <div class="tags"><span class="tag">SQL Server</span><span class="tag">Power BI</span></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Jul 2022</div>
+        <div>
+          <h3>Data Analyst Intern <span class="co">— Smart For Green</span></h3>
+          <ul>
+            <li>Built a Power BI ETL workflow to extract, transform and load web-sourced data.</li>
+            <li>Analyzed cryptocurrency price indicators and automated collection and visualization.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Power BI</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="stage-label"><b>STAGE 02</b> TRANSFORM <span class="line"></span></div>
+    <h2 class="h-title">The processing layer</h2>
+    <p class="lede">Languages, frameworks and infrastructure I use to turn data into working systems.</p>
+
+    <div class="skill-grid">
+      <div class="skill-cell"><div class="cat">Languages</div><div class="items">Python, Java, C, R, JavaScript, PHP</div></div>
+      <div class="skill-cell"><div class="cat">Generative AI &amp; LLM</div><div class="items">RAG, LLM (Groq, Cerebras, Gemini), prompt engineering, structured JSON output, multilingual text processing</div></div>
+      <div class="skill-cell"><div class="cat">ML &amp; Deep Learning</div><div class="items">CNN, scikit-learn, XGBoost, TensorFlow / Keras</div></div>
+      <div class="skill-cell"><div class="cat">Data &amp; BI</div><div class="items">ETL, Power BI, Talend, Streamlit, FastAPI, Hadoop, Apache Spark, BeautifulSoup</div></div>
+      <div class="skill-cell"><div class="cat">Databases</div><div class="items">MySQL, PostgreSQL, SQL Server, Oracle, MongoDB, SQLite, NoSQL</div></div>
+      <div class="skill-cell"><div class="cat">DevOps &amp; MLOps</div><div class="items">Git, CI/CD, Docker, Kubernetes, Jenkins, SonarQube, MLflow, Prometheus, Grafana</div></div>
+      <div class="skill-cell"><div class="cat">Web Development</div><div class="items">Laravel, Symfony, Spring Boot, Node.js, Angular, Vue.js, REST API</div></div>
+      <div class="skill-cell"><div class="cat">Methodologies</div><div class="items">Agile (Scrum), CRISP-DM</div></div>
+      <div class="skill-cell"><div class="cat">Currently exploring</div><div class="items">Cloud platforms (AWS / Azure / GCP fundamentals) — next on the list</div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="stage-label"><b>STAGE 03</b> LOAD <span class="line"></span></div>
+    <h2 class="h-title">What ends up deployed</h2>
+    <p class="lede">Academic and personal projects, built end-to-end and open on GitHub.</p>
+
+    <div class="proj-grid">
+
+      <div class="proj">
+        <svg class="proj-banner" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="g0" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#182231"/>
+              <stop offset="100%" stop-color="#0A0E14"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="200" fill="url(#g0)"/>
+          <!-- chat bubbles + knowledge base -->
+          <rect x="40" y="55" width="150" height="46" rx="10" fill="#111823" stroke="#A78BFA" stroke-width="1.6"/>
+          <line x1="54" y1="70" x2="160" y2="70" stroke="#A78BFA" stroke-width="1.4" opacity="0.7"/>
+          <line x1="54" y1="82" x2="130" y2="82" stroke="#A78BFA" stroke-width="1.4" opacity="0.7"/>
+          <rect x="210" y="102" width="150" height="46" rx="10" fill="#111823" stroke="#4FD1C5" stroke-width="1.6"/>
+          <line x1="224" y1="117" x2="330" y2="117" stroke="#4FD1C5" stroke-width="1.4" opacity="0.8"/>
+          <line x1="224" y1="129" x2="300" y2="129" stroke="#4FD1C5" stroke-width="1.4" opacity="0.8"/>
+          <circle cx="200" cy="100" r="20" fill="#111823" stroke="#F0B429" stroke-width="1.8"/>
+          <rect x="192" y="93" width="16" height="12" rx="1.5" fill="none" stroke="#F0B429" stroke-width="1.3"/>
+          <line x1="196" y1="93" x2="196" y2="89" stroke="#F0B429" stroke-width="1.2"/>
+          <line x1="204" y1="93" x2="204" y2="89" stroke="#F0B429" stroke-width="1.2"/>
+          <text x="200" y="188" font-family="JetBrains Mono, monospace" font-size="9" fill="#5C6A7C" text-anchor="middle">RAG · MULTILINGUAL · FR / EN / AR / TN</text>
+        </svg>
+        <div class="proj-body">
+          <h3>Multilingual Claims Chatbot — STB Bank (RAG)</h3>
+          <p>Multilingual (FR/EN/AR/Tunisian dialect) claims chatbot built for a national bank: TF-IDF + Logistic Regression classifier feeding a RAG pipeline over a 54-procedure knowledge base, with a Streamlit voice-enabled demo.</p>
+          <div class="tags"><span class="tag">RAG</span><span class="tag">Groq</span><span class="tag">Streamlit</span></div>
+          <a class="proj-link" href="https://github.com/KaouechMaram/multilingual-claims-bot" target="_blank" rel="noopener">View repo ↗</a>
+        </div>
+      </div>
+
+      <div class="proj">
+        <svg class="proj-banner" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#182231"/>
+              <stop offset="100%" stop-color="#0A0E14"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="200" fill="url(#g1)"/>
+          <!-- pipeline: data -> model -> api -> dashboard -->
+          <g stroke="#4FD1C5" stroke-width="2" fill="none" opacity="0.55">
+            <line x1="60" y1="100" x2="150" y2="100"/>
+            <line x1="185" y1="100" x2="240" y2="100"/>
+            <line x1="275" y1="100" x2="330" y2="100"/>
+          </g>
+          <circle cx="60" cy="100" r="26" fill="#111823" stroke="#A78BFA" stroke-width="2"/>
+          <rect x="45" y="88" width="30" height="24" rx="2" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+          <line x1="45" y1="96" x2="75" y2="96" stroke="#A78BFA" stroke-width="1.2"/>
+          <line x1="45" y1="104" x2="75" y2="104" stroke="#A78BFA" stroke-width="1.2"/>
+          <circle cx="167" cy="100" r="26" fill="#111823" stroke="#4FD1C5" stroke-width="2"/>
+          <circle cx="167" cy="100" r="4" fill="#4FD1C5"/>
+          <circle cx="157" cy="93" r="3" fill="#4FD1C5" opacity="0.7"/>
+          <circle cx="177" cy="93" r="3" fill="#4FD1C5" opacity="0.7"/>
+          <circle cx="157" cy="107" r="3" fill="#4FD1C5" opacity="0.7"/>
+          <circle cx="177" cy="107" r="3" fill="#4FD1C5" opacity="0.7"/>
+          <line x1="167" y1="100" x2="157" y2="93" stroke="#4FD1C5" stroke-width="1"/>
+          <line x1="167" y1="100" x2="177" y2="93" stroke="#4FD1C5" stroke-width="1"/>
+          <line x1="167" y1="100" x2="157" y2="107" stroke="#4FD1C5" stroke-width="1"/>
+          <line x1="167" y1="100" x2="177" y2="107" stroke="#4FD1C5" stroke-width="1"/>
+          <circle cx="257" cy="100" r="26" fill="#111823" stroke="#F0B429" stroke-width="2"/>
+          <text x="257" y="105" font-family="JetBrains Mono, monospace" font-size="11" fill="#F0B429" text-anchor="middle">API</text>
+          <circle cx="340" cy="100" r="26" fill="#111823" stroke="#A78BFA" stroke-width="2"/>
+          <rect x="327" y="90" width="10" height="20" fill="none" stroke="#A78BFA" stroke-width="1.3"/>
+          <rect x="340" y="94" width="10" height="16" fill="none" stroke="#A78BFA" stroke-width="1.3"/>
+          <text x="60" y="140" font-family="JetBrains Mono, monospace" font-size="9" fill="#5C6A7C" text-anchor="middle">DATA</text>
+          <text x="167" y="140" font-family="JetBrains Mono, monospace" font-size="9" fill="#5C6A7C" text-anchor="middle">XGBOOST</text>
+          <text x="257" y="140" font-family="JetBrains Mono, monospace" font-size="9" fill="#5C6A7C" text-anchor="middle">FASTAPI</text>
+          <text x="340" y="140" font-family="JetBrains Mono, monospace" font-size="9" fill="#5C6A7C" text-anchor="middle">DASHBOARD</text>
+        </svg>
+        <div class="proj-body">
+          <h3>Obesity Level Prediction — End-to-End MLOps Pipeline</h3>
+          <p>XGBoost model with MLflow experiment tracking, a FastAPI prediction endpoint and a Streamlit dashboard — containerized with Docker, deployed via Jenkins CI/CD, monitored with the ELK stack.</p>
+          <div class="tags"><span class="tag">XGBoost</span><span class="tag">MLflow</span><span class="tag">Docker</span><span class="tag">Jenkins</span></div>
+          <a class="proj-link" href="https://github.com/KaouechMaram/obesity-level-prediction-mlops" target="_blank" rel="noopener">View repo ↗</a>
+        </div>
+      </div>
+
+      <div class="proj">
+        <svg class="proj-banner" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#182231"/>
+              <stop offset="100%" stop-color="#0A0E14"/>
+            </linearGradient>
+            <radialGradient id="pulse" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#4FD1C5" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#4FD1C5" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="200" fill="url(#g2)"/>
+          <circle cx="200" cy="100" r="70" fill="url(#pulse)"/>
+          <circle cx="200" cy="100" r="48" fill="none" stroke="#242F3D" stroke-width="1"/>
+          <circle cx="200" cy="100" r="70" fill="none" stroke="#242F3D" stroke-width="1"/>
+          <!-- mesh nodes -->
+          <g fill="#A78BFA">
+            <circle cx="120" cy="60" r="4"/><circle cx="90" cy="120" r="4"/><circle cx="150" cy="155" r="4"/>
+            <circle cx="280" cy="60" r="4"/><circle cx="310" cy="120" r="4"/><circle cx="250" cy="155" r="4"/>
+            <circle cx="200" cy="35" r="4"/><circle cx="200" cy="165" r="4"/>
+          </g>
+          <g stroke="#A78BFA" stroke-width="1" opacity="0.5">
+            <line x1="120" y1="60" x2="200" y2="100"/>
+            <line x1="90" y1="120" x2="200" y2="100"/>
+            <line x1="150" y1="155" x2="200" y2="100"/>
+            <line x1="280" y1="60" x2="200" y2="100"/>
+            <line x1="310" y1="120" x2="200" y2="100"/>
+            <line x1="250" y1="155" x2="200" y2="100"/>
+            <line x1="200" y1="35" x2="200" y2="100"/>
+            <line x1="200" y1="165" x2="200" y2="100"/>
+          </g>
+          <!-- shield at center -->
+          <path d="M200 72 L222 82 V104 C222 120 212 130 200 136 C188 130 178 120 178 104 V82 Z" fill="#111823" stroke="#4FD1C5" stroke-width="2.2"/>
+          <path d="M191 103 L197 110 L211 93" fill="none" stroke="#4FD1C5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="200" y="185" font-family="JetBrains Mono, monospace" font-size="9" fill="#5C6A7C" text-anchor="middle">6G · IOT · INTRUSION DETECTION</text>
+        </svg>
+        <div class="proj-body">
+          <h3>AI-Driven Attack Defense for IoT Smart Cities (6G)</h3>
+          <p>Contributed to an IoT / 5G-6G intrusion detection platform using a Mixture-of-Experts architecture — 99.59% accuracy on the 5G XGBoost model — with full MLOps integration.</p>
+          <div class="tags"><span class="tag">XGBoost</span><span class="tag">FastAPI</span><span class="tag">Grafana</span></div>
+          <a class="proj-link" href="https://github.com/KaouechMaram/Esprit-PI-4DATA-2026-6G-Network-Anomaly-Detection" target="_blank" rel="noopener">View repo ↗</a>
+        </div>
+      </div>
+
+      <div class="proj">
+        <svg class="proj-banner" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#182231"/>
+              <stop offset="100%" stop-color="#0A0E14"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="200" fill="url(#g3)"/>
+          <g id="spectro"></g>
+          <text x="200" y="188" font-family="JetBrains Mono, monospace" font-size="9" fill="#5C6A7C" text-anchor="middle">STFT SPECTROGRAM · I/Q SIGNAL</text>
+        </svg>
+        <div class="proj-body">
+          <h3>CNN Network Quality Estimation</h3>
+          <p>Classified radio signal quality (I/Q) into 3 levels via STFT spectrograms and CNNs. Benchmarked 3 architectures: a from-scratch CNN (93%), fine-tuned VGG16 (93%) and MobileNetV2 (87%).</p>
+          <div class="tags"><span class="tag">TensorFlow</span><span class="tag">NumPy</span><span class="tag">SciPy</span></div>
+          <a class="proj-link" href="https://github.com/KaouechMaram/CNN-NETWORK-QUALITY" target="_blank" rel="noopener">View repo ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="stage-label"><b>STAGE 04</b> SERVE <span class="line"></span></div>
+    <div class="serve">
+      <h2>Seeking a final-year internship (PFE).</h2>
+      <p>Data Engineering · Data / Business Analyst · Data Science · AI / ML Engineering. Feel free to reach out directly.</p>
+      <div class="serve-actions">
+        <a class="btn btn-primary" href="mailto:maram.kaouech.pro@gmail.com">Email me →</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/maram-kaouech-aa05aa317" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/KaouechMaram" target="_blank" rel="noopener">Browse GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Designed &amp; built by Maram Kaouech · Tunis, Tunisia</footer>
+
+<script>
+  // Project card mini spectrogram (SVG bars, static randomized heatmap-like grid)
+  const svgNS = "http://www.w3.org/2000/svg";
+  const spectroG = document.getElementById('spectro');
+  if(spectroG){
+    const cols = 40, rows = 10;
+    const cw = 400/cols, rh = 140/rows;
+    const palette = ["#1F2937","#243447","#2C4157","#33506A","#3E6480","#4FD1C5","#7FE0D6","#A78BFA","#C9B6FB","#F0B429"];
+    for(let c=0;c<cols;c++){
+      for(let r=0;r<rows;r++){
+        const t = Math.sin(c*0.35) * Math.cos(r*0.5) + Math.sin(c*0.12+r*0.3);
+        const idx = Math.max(0, Math.min(palette.length-1, Math.round((t+2)/4*palette.length)));
+        const rect = document.createElementNS(svgNS, "rect");
+        rect.setAttribute("x", c*cw);
+        rect.setAttribute("y", 20 + r*rh);
+        rect.setAttribute("width", cw-0.6);
+        rect.setAttribute("height", rh-0.6);
+        rect.setAttribute("fill", palette[idx]);
+        rect.setAttribute("opacity", "0.9");
+        spectroG.appendChild(rect);
+      }
+    }
+  }
+
+  // Active nav on scroll
+  const navA = document.querySelectorAll('.navlinks a');
+  const sections = ['about','experience','skills','projects','contact'].map(id=>document.getElementById(id));
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        navA.forEach(a=>a.classList.remove('active'));
+        const match = document.querySelector('.navlinks a[href="#'+e.target.id+'"]');
+        if(match) match.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-40% 0px -50% 0px'});
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+
+</body>
+</html>
